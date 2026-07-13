@@ -1,0 +1,55 @@
+import {
+  Controller,
+  Get,
+  Post,
+  Delete,
+  Patch,
+  Body,
+  Param,
+  UseGuards,
+} from '@nestjs/common';
+import { WebhooksService } from './webhooks.service';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
+import { CreateWebhookSchema } from './dto/create-webhook.dto';
+
+@Controller('webhooks')
+@UseGuards(JwtAuthGuard)
+export class WebhooksController {
+  constructor(private readonly webhooksService: WebhooksService) {}
+
+  @Post()
+  async createWebhook(
+    @CurrentUser() user: { userId: string },
+    @Body() body: Record<string, unknown>,
+  ) {
+    const validated = CreateWebhookSchema.parse(body);
+    return this.webhooksService.createWebhook(
+      user.userId,
+      validated.url,
+      validated.events,
+    );
+  }
+
+  @Get()
+  async listWebhooks(@CurrentUser() user: { userId: string }) {
+    return this.webhooksService.listWebhooks(user.userId);
+  }
+
+  @Delete(':id')
+  async deleteWebhook(
+    @CurrentUser() user: { userId: string },
+    @Param('id') id: string,
+  ) {
+    await this.webhooksService.deleteWebhook(id, user.userId);
+    return { message: 'Webhook deleted successfully' };
+  }
+
+  @Patch(':id/toggle')
+  async toggleWebhook(
+    @CurrentUser() user: { userId: string },
+    @Param('id') id: string,
+  ) {
+    return this.webhooksService.toggleWebhook(id, user.userId);
+  }
+}
