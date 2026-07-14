@@ -12,10 +12,15 @@ export class ZodValidationPipe implements PipeTransform {
   transform(value: unknown) {
     const result = this.schema.safeParse(value);
     if (!result.success) {
-      const errors = result.error.errors.map(
-        (e) => `${e.path.join('.')}: ${e.message}`,
+      const issues = result.error.issues || [];
+      const errors = issues.map(
+        (e) => `${e.path?.join('.') || 'root'}: ${e.message}`,
       );
-      throw new BadRequestException(`Validation failed: ${errors.join(', ')}`);
+      throw new BadRequestException(
+        errors.length > 0
+          ? `Validation failed: ${errors.join(', ')}`
+          : 'Validation failed',
+      );
     }
     return result.data;
   }
