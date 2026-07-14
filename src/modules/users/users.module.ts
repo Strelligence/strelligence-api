@@ -10,7 +10,7 @@ import { JwtStrategy } from '../../common/strategies/jwt.strategy';
     PassportModule,
     JwtModule.register({
       secret: process.env.JWT_SECRET || 'default-secret',
-      signOptions: { expiresIn: '7d' },
+      signOptions: { expiresIn: Number(process.env.JWT_EXPIRY) || 604800 },
     }),
   ],
   controllers: [UsersController],

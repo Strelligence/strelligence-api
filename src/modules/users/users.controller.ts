@@ -4,14 +4,20 @@ import {
   Get,
   Body,
   UseGuards,
-  Request,
 } from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { UsersService } from './users.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { ConnectWalletSchema } from './dto/connect-wallet.dto';
 import { JwtService } from '@nestjs/jwt';
 
+@ApiTags('Auth')
 @Controller('auth')
 export class UsersController {
   constructor(
@@ -20,6 +26,9 @@ export class UsersController {
   ) {}
 
   @Post('connect-wallet')
+  @ApiOperation({ summary: 'Connect wallet and get JWT token' })
+  @ApiResponse({ status: 201, description: 'Wallet connected successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid wallet address' })
   async connectWallet(@Body() body: Record<string, unknown>) {
     const validated = ConnectWalletSchema.parse(body);
     const user = await this.usersService.findOrCreateUser(validated);
@@ -40,6 +49,10 @@ export class UsersController {
 
   @UseGuards(JwtAuthGuard)
   @Get('me')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Get current user profile' })
+  @ApiResponse({ status: 200, description: 'User profile retrieved' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   async getProfile(
     @CurrentUser() user: { userId: string; walletAddress: string },
   ) {

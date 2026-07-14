@@ -1,14 +1,25 @@
 import { Controller, Get, Param, Query, UseGuards } from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
 import { CashflowService } from './cashflow.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { CashflowQuerySchema } from './dto/cashflow-query.dto';
 
+@ApiTags('Cashflow')
 @Controller('cashflow')
 @UseGuards(JwtAuthGuard)
+@ApiBearerAuth()
 export class CashflowController {
   constructor(private readonly cashflowService: CashflowService) {}
 
   @Get(':walletAddress/summary')
+  @ApiOperation({ summary: 'Get cashflow summary for a wallet' })
+  @ApiResponse({ status: 200, description: 'Cashflow summary' })
+  @ApiResponse({ status: 404, description: 'Wallet not found' })
   async getSummary(
     @Param('walletAddress') walletAddress: string,
     @Query() query: Record<string, unknown>,
@@ -21,6 +32,8 @@ export class CashflowController {
   }
 
   @Get(':walletAddress/timeline')
+  @ApiOperation({ summary: 'Get cashflow timeline for a wallet' })
+  @ApiResponse({ status: 200, description: 'Cashflow timeline' })
   async getTimeline(
     @Param('walletAddress') walletAddress: string,
     @Query() query: Record<string, unknown>,
@@ -42,6 +55,8 @@ export class CashflowController {
   }
 
   @Get(':walletAddress/compare')
+  @ApiOperation({ summary: 'Compare cashflow between two periods' })
+  @ApiResponse({ status: 200, description: 'Period comparison' })
   async comparePeriods(
     @Param('walletAddress') walletAddress: string,
     @Query() query: Record<string, unknown>,
@@ -71,6 +86,8 @@ export class CashflowController {
   }
 
   @Get(':walletAddress/income-breakdown')
+  @ApiOperation({ summary: 'Get income breakdown for a wallet' })
+  @ApiResponse({ status: 200, description: 'Income breakdown' })
   async getIncomeBreakdown(
     @Param('walletAddress') walletAddress: string,
     @Query() query: Record<string, unknown>,
@@ -83,6 +100,8 @@ export class CashflowController {
   }
 
   @Get(':walletAddress/expense-breakdown')
+  @ApiOperation({ summary: 'Get expense breakdown for a wallet' })
+  @ApiResponse({ status: 200, description: 'Expense breakdown' })
   async getExpenseBreakdown(
     @Param('walletAddress') walletAddress: string,
     @Query() query: Record<string, unknown>,
