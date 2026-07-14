@@ -14,6 +14,7 @@ import { CashflowModule } from './modules/cashflow/cashflow.module';
 import { WebhooksModule } from './modules/webhooks/webhooks.module';
 import { ApiKeysModule } from './modules/api-keys/api-keys.module';
 import { IndexerModule } from './modules/indexer/indexer.module';
+import { HealthModule } from './modules/health/health.module';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { IndexerModule } from './modules/indexer/indexer.module';
     WebhooksModule,
     ApiKeysModule,
     IndexerModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
