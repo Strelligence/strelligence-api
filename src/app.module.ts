@@ -7,6 +7,10 @@ import { UsersModule } from './modules/users/users.module';
 import { WalletsModule } from './modules/wallets/wallets.module';
 import { TransactionsModule } from './modules/transactions/transactions.module';
 import { ClassificationModule } from './modules/classification/classification.module';
+import { RecurringDetectionModule } from './modules/recurring-detection/recurring-detection.module';
+import { InsightsModule } from './modules/insights/insights.module';
+import { CashflowModule } from './modules/cashflow/cashflow.module';
+import { WebhooksModule } from './modules/webhooks/webhooks.module';
 
 @Module({
   imports: [
@@ -16,6 +20,10 @@ import { ClassificationModule } from './modules/classification/classification.mo
     WalletsModule,
     TransactionsModule,
     ClassificationModule,
+    RecurringDetectionModule,
+    InsightsModule,
+    CashflowModule,
+    WebhooksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
