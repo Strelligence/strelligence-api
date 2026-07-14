@@ -16,7 +16,7 @@ export class DatabaseHealthCheck {
   async check(): Promise<HealthCheckResult> {
     const start = Date.now();
     try {
-      await this.prisma.$queryRaw`SELECT 1`;
+      await this.prisma.user.findFirst({ take: 1 });
       return {
         status: 'up',
         latency: Date.now() - start,
